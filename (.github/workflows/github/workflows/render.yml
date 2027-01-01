@@ -1,0 +1,27 @@
+name: Render Suspense Video
+on:
+  workflow_dispatch:
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install --quiet pillow numpy
+          mkdir -p work
+      - name: Analyze uploaded audio
+        run: python scripts/analyze_audio.py
+      - name: Render 16:9 episode MP4
+        run: python scripts/render_video.py
+      - name: Upload final MP4
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-episode-mp4
+          path: final_episode.mp4
