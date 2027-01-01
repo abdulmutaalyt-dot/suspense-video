@@ -1,0 +1,6 @@
+[
+  {"start": 0, "speaker": "girl", "expression": "normal", "shot": "closeup"},
+  {"start": 8, "speaker": "girl", "expression": "scared", "shot": "closeup"},
+  {"start": 18, "speaker": "driver", "expression": "shocked", "shot": "closeup"},
+  {"start": 30, "speaker": "girl", "expression": "crying", "shot": "closeup"}
+]
